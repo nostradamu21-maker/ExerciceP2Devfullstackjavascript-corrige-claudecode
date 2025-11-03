@@ -13,6 +13,8 @@ import router from './router/Router.js';
 import { DashboardPage } from './pages/DashboardPage.js';
 import { CountryDetailPage } from './pages/CountryDetailPage.js';
 import { NotFoundPage } from './pages/NotFoundPage.js';
+import { Loader } from './components/Loader.js';
+import { ErrorMessage } from './components/ErrorMessage.js';
 
 /**
  * Classe principale de l'application
@@ -86,7 +88,9 @@ class App {
    */
   showLoadingMessage() {
     const app = document.getElementById('app');
-    app.innerHTML = '<div class="loading" style="text-align: center; padding: 4rem;">Chargement des données...</div>';
+    app.innerHTML = '';
+    const loader = new Loader('Chargement des données olympiques...');
+    app.appendChild(loader.render());
   }
 
   /**
@@ -95,12 +99,17 @@ class App {
    */
   showErrorMessage(message) {
     const app = document.getElementById('app');
-    app.innerHTML = `
-      <div class="error" style="text-align: center; padding: 4rem; color: #e74c3c;">
-        <h2>Erreur</h2>
-        <p>${message}</p>
-      </div>
-    `;
+    app.innerHTML = '';
+    const errorMessage = new ErrorMessage(
+      'Erreur de chargement',
+      message,
+      {
+        showRetryButton: true,
+        showBackButton: false,
+        onRetry: () => this.init()
+      }
+    );
+    app.appendChild(errorMessage.render());
   }
 }
 
